@@ -15,7 +15,7 @@ export const featuredRunways = {
       '42. Filo için özel olarak Mars’ın yoğun suyla oksitlenmiş metallerinden deoksidasyon işleminden geçirilerek yapıldığı rivayet edilir. Kimileri ise Mars’ta su olmadığını söylerler... pehhh.',
     photoTitle: 'Dragon Mermileri',
     photoDescription:
-      'Ejderha amblemli 6’lık özel mühimmat kutusu. Elle çizilmiş dokusu ve düşük poligonlu yapısıyla istasyonun karanlık koridorlarındaki kritik cephane kaynağı.',
+      'Bazı kaynaklar Dragon mermilerinin çiziminin, bulunduğu evren için çok karmaşık ve iğrenç bulunduğunu belirtirler; ancak mermileri bir 7.62’liğe göre gerçekten ejder gibi kalıyor.',
     cover: '/images/models/DragonMermiOnizleme.png',
     cta: 'GALERİYİ GÖR',
     href: '#galeri',
