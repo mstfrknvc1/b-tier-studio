@@ -85,7 +85,17 @@ body {
 }
 
 .hero-copy {
-  color: #e4dac1;
+  left: clamp(24px, 5.2vw, 80px) !important;
+  right: auto !important;
+  bottom: 11% !important;
+  margin: 0 !important;
+  text-align: left !important;
+  color: #F5EBD0 !important;
+  max-width: 470px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
 }
 
 .world-scene:before {
