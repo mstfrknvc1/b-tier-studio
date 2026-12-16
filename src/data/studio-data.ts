@@ -38,33 +38,13 @@ export const featuredRunways = {
 export const devlogCards = [
   {
     date: 'HABER • OSMANİYE GAME JAM 2026',
-    title: "42. Filo, 2026 Osmaniye Game Jam'de 2. oldu!",
+    title: "42. Filo, Osmaniye Game Jam 2026 2.'si oldu!",
     description:
-      "B-TIER Studio'nun ilk oyunu 42. Filo, 2026'da Osmaniye'de düzenlenen game jam'de 2.'lik elde etti. Oyun itch.io üzerinden oynanabilir.",
+      "B-TIER Studio'nun ilk oyunu 42. Filo, 2026'da Osmaniye'de düzenlenen game jam'de 2. oldu. Oyun itch.io üzerinden oynanabilir.",
     cover: '/images/models/Cizim42.png',
     cta: "ITCH.IO'DA GÖR",
     href: 'https://itch.io',
     external: true,
-    tone: 'warm',
-  },
-  {
-    date: '42. FİLO • KARAKTER',
-    title: 'Astronot Karakter Tasarımı',
-    description: 'Ana karakterin silüeti, vizörü ve uzay kıyafeti Blender + Godot hattında optimize edildi.',
-    cover: '/images/models/KarakterOnizleme.png',
-    cta: 'İNCELE',
-    href: '#izler',
-    external: false,
-    tone: 'cool',
-  },
-  {
-    date: '42. FİLO • MÜHİMMAT',
-    title: 'Dragon Mermileri',
-    description: 'Ejderha amblemli, el çizimi dokulu 6’lık özel mühimmat sandığı.',
-    cover: '/images/models/DragonMermiOnizleme.png',
-    cta: 'İNCELE',
-    href: '#izler',
-    external: false,
     tone: 'warm',
   },
 ];
