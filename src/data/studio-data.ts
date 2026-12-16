@@ -23,7 +23,7 @@ export const featuredRunways = {
   ekipman: {
     id: 'okego',
     word: 'KARANLIKTA\nTEK BAŞINA',
-    title: 'Taktik El Feneri',
+    title: 'Ğ-76 El Feneri',
     description:
       'Farklı bir galaksiden ithal edilen bu el fenerini çözmeye tersine mühendislik tekniklerimiz hâlâ yetersiz kalıyor. Uç kısmına elektriği nasıl ilettiği hâlen bir soru işareti; elektromanyetik indüksiyonla çalışmadığı ise fenerbilimciler tarafından kanıtlandı.',
     photoTitle: 'İstasyon Kabin Yatağı',
