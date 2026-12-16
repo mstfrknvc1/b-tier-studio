@@ -1,0 +1,451 @@
+@font-face {
+  font-family: 'Barrio';
+  src: url('/fonts/Barrio-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bt-bg: #0b090e;
+  --bt-cream: #F5EBD0;
+  --bt-pink: #D63B7E;
+  --bt-pink-bright: #e85595;
+  --bt-yellow: #EDB640;
+  --bt-yellow-bright: #f6c963;
+  --bt-surface: #18121f;
+  --bt-surface-warm: #241621;
+  --bt-surface-gold: #211a14;
+  --violet: #D63B7E;
+  --brand-font: 'Barrio', 'Sora', sans-serif;
+}
+
+body {
+  color: var(--bt-cream);
+  background-color: var(--bt-bg) !important;
+  background-image: url("/images/brush-bg.svg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+::selection {
+  background: var(--bt-pink);
+  color: #0b090e;
+}
+
+/* Header & Footer frosted dark obsidian */
+.site-nav {
+  background: rgba(11, 9, 14, 0.42) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border-bottom: 1px solid #f5ebd018 !important;
+}
+
+.site-nav .brand,
+.club-footer .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--brand-font) !important;
+  font-size: 22px !important;
+  letter-spacing: 0.03em !important;
+  color: var(--bt-cream);
+}
+
+.site-nav .brand img,
+.club-footer .brand img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 6px #d63b7e44);
+}
+
+.site-nav .brand b,
+.club-footer .brand b {
+  color: var(--bt-yellow);
+  font-weight: 400;
+}
+
+.site-nav nav a:hover,
+.site-nav nav a[aria-current="page"] {
+  color: var(--bt-yellow) !important;
+  opacity: 1 !important;
+}
+
+/* Hero display & glow */
+.hero h1 {
+  color: var(--bt-cream);
+  text-shadow: 4px 5px 0 #0b090e, 7px 8px 0 rgba(214, 59, 126, 0.35);
+}
+
+.hero h1 span {
+  color: var(--bt-yellow);
+}
+
+.hero-copy {
+  color: #e4dac1;
+}
+
+.world-scene:before {
+  background: radial-gradient(circle, rgba(214, 59, 126, 0.28) 0%, rgba(237, 182, 64, 0.14) 55%, transparent 75%) !important;
+  filter: blur(34px) !important;
+}
+
+.hero-model--webp {
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.hero-webp {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 34px rgba(11, 9, 14, 0.45));
+}
+
+/* Featured 42. Filo announcement band */
+.okego2-inline {
+  border-block: 1px solid #f5ebd022 !important;
+  background: linear-gradient(90deg, rgba(214, 59, 126, 0.08), rgba(237, 182, 64, 0.06), rgba(11, 9, 14, 0.2));
+}
+
+.okego2-eyebrow {
+  color: var(--bt-pink-bright) !important;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.okego2-inline h2 span {
+  color: var(--bt-yellow) !important;
+}
+
+.okego2-action,
+.round-link {
+  background: var(--bt-yellow) !important;
+  color: #120d16 !important;
+  font-weight: 700 !important;
+  border-radius: 6px !important;
+  box-shadow: 3px 4px 0 #d63b7e !important;
+}
+
+.okego2-action:hover,
+.round-link:hover {
+  background: var(--bt-yellow-bright) !important;
+  transform: translateY(-2px);
+}
+
+/* Runway accent words & tilted brush panels */
+.project-word {
+  color: var(--bt-cream);
+  text-shadow: 4px 5px 0 #0b090e;
+}
+
+.project-runway[data-story="unides"] .project-model:after,
+.project-runway[data-story="okego"] .project-model:after {
+  background-image: url("/images/brush-panel.svg") !important;
+}
+
+.project-runway[data-story="unides"] .project-model:after {
+  background-color: #2c1829 !important;
+  border: 2px solid #d63b7e99 !important;
+  box-shadow: 7px 8px 0 rgba(237, 182, 64, 0.55) !important;
+}
+
+.project-runway[data-story="okego"] .project-model:after {
+  background-color: #292014 !important;
+  border: 2px solid #edb64099 !important;
+  box-shadow: -7px 8px 0 rgba(214, 59, 126, 0.55) !important;
+}
+
+.project-cover {
+  border: 5px solid #f5ebd0dd !important;
+  background: #120d18 !important;
+  box-shadow: 6px 7px 0 rgba(214, 59, 126, 0.55) !important;
+}
+
+.project-cover--3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.project-description .round-link {
+  background: var(--bt-pink) !important;
+  color: var(--bt-cream) !important;
+  box-shadow: 3px 4px 0 var(--bt-yellow) !important;
+}
+
+.project-description .round-link:hover {
+  background: var(--bt-pink-bright) !important;
+}
+
+/* Crisp in-place text swap when 3D model transitions to photo model (never stacked) */
+.project-copy-stage {
+  position: relative;
+  display: grid;
+}
+
+.project-copy-stage .copy-stage {
+  grid-area: 1 / 1;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.project-copy-stage .copy-stage--model {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.project-copy-stage .copy-stage--photo {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+.project-runway.is-photo-stage .copy-stage--model {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px);
+}
+
+.project-runway.is-photo-stage .copy-stage--photo {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Section accents */
+.gallery-heading h2 em,
+.about h2 span,
+.community h2 em {
+  color: var(--bt-pink-bright) !important;
+}
+
+.about-values h3 span {
+  color: var(--bt-yellow) !important;
+}
+
+/* Gallery cards */
+.gallery-card {
+  background: var(--bt-surface) !important;
+  border: 1px solid #f5ebd026 !important;
+  color: var(--bt-cream) !important;
+}
+
+.gallery-card--warm {
+  background: var(--bt-surface-warm) !important;
+}
+
+.gallery-card--cool {
+  background: var(--bt-surface-gold) !important;
+}
+
+.gallery-card__art {
+  background: #100c15 !important;
+}
+
+.gallery-card__cover {
+  background: #100c15 !important;
+}
+
+.gallery-card__copy .gallery-card__more {
+  background: var(--bt-pink) !important;
+  color: var(--bt-cream) !important;
+  border-radius: 6px !important;
+}
+
+.gallery-card:hover .gallery-card__more {
+  background: var(--bt-yellow) !important;
+  color: #120d16 !important;
+}
+
+.gallery-progress span {
+  background: linear-gradient(90deg, var(--bt-pink), var(--bt-yellow)) !important;
+}
+
+.gallery-all {
+  background: var(--bt-surface) !important;
+  color: var(--bt-cream) !important;
+  border: 1px solid #edb64088 !important;
+  border-radius: 6px !important;
+}
+
+.gallery-all:hover {
+  background: var(--bt-yellow) !important;
+  color: #120d16 !important;
+}
+
+/* 42. Filo Assets Grid (replaces AIoT Projects) */
+.studio-models {
+  padding: clamp(40px, 5vw, 68px) clamp(22px, 5.3vw, 82px);
+  border-block: 1px solid #f5ebd022;
+}
+
+.studio-models__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px 32px;
+  margin-bottom: clamp(26px, 4vw, 44px);
+}
+
+.studio-models__header h2 {
+  margin: 0;
+  font: 400 clamp(36px, 5vw, 68px)/1.02 var(--display);
+  letter-spacing: -0.06em;
+}
+
+.studio-models__header h2 span {
+  color: var(--bt-yellow);
+}
+
+.studio-models__header p {
+  max-width: 40ch;
+  margin: 0;
+  color: #d9ceb4;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.studio-models__grid {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.model-card {
+  display: grid;
+  grid-template-rows: 210px 1fr;
+  overflow: hidden;
+  border: 1px solid #f5ebd028;
+  border-radius: 12px;
+  background: var(--bt-surface);
+  transition: transform 0.25s var(--ease), border-color 0.25s;
+}
+
+.model-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--bt-yellow);
+}
+
+.model-card__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, #23182b 0%, #0e0b13 100%);
+  padding: 14px;
+  overflow: hidden;
+}
+
+.model-card__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s var(--ease);
+}
+
+.model-card:hover .model-card__visual img {
+  transform: scale(1.06);
+}
+
+.model-card__tag {
+  position: absolute;
+  z-index: 4;
+  top: 12px;
+  left: 12px;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: rgba(11, 9, 14, 0.82);
+  border: 1px solid #d63b7e88;
+  color: var(--bt-yellow);
+  font: 500 11px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.card-3d-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gallery-card:has(.card-3d-scene) {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  align-self: center;
+  grid-template-rows: auto auto !important;
+}
+
+.gallery-card__art:has(.card-3d-scene) {
+  aspect-ratio: 16 / 9;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+.model-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px 20px;
+}
+
+.model-card__body h3 {
+  margin: 0;
+  font: 500 22px/1.15 var(--display);
+  letter-spacing: -0.04em;
+  color: var(--bt-cream);
+}
+
+.model-card__body p {
+  margin: 0;
+  color: #cfc4ab;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.model-card__meta {
+  margin-top: auto;
+  padding-top: 8px;
+  font: 400 11px var(--mono);
+  color: var(--bt-pink-bright);
+  letter-spacing: 0.06em;
+}
+
+/* Community logo badge */
+.community-photo {
+  background: radial-gradient(circle, #1a1220 0%, #0b090e 100%);
+  padding: 28px;
+  border: 2px solid #f5ebd02c !important;
+  box-shadow: 8px 9px 0 rgba(214, 59, 126, 0.45);
+}
+
+/* Footer */
+.club-footer {
+  background: rgba(11, 9, 14, 0.55) !important;
+  border-top: 1px solid #f5ebd01c !important;
+}
+
+@media (max-width: 1000px) {
+  .studio-models__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .studio-models__grid {
+    grid-template-columns: 1fr;
+  }
+}

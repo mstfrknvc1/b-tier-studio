@@ -1,0 +1,28 @@
+---
+import SocialIcon from './SocialIcon.astro';
+---
+<footer class="club-footer">
+  <div class="club-footer__top">
+    <div class="club-footer__identity">
+      <a class="brand" href="#baslangic" aria-label="B-TIER Studio ana sayfa">
+        <img src="/images/kedi-seffaf.svg" alt="" width="40" height="40" loading="lazy" />
+        <span>B-TIER</span><b>STUDIO</b>
+      </a>
+      <p class="club-footer__notice">B-TIER Studio — Bağımsız oyun geliştirme, karakterli 3D sanat ve 42. Filo evreni.</p>
+    </div>
+    <a href="mailto:hello@btierstudio.com">hello@btierstudio.com</a>
+  </div>
+  <div class="club-footer__bottom">
+    <nav aria-label="Hızlı bağlantılar">
+      <a href="#filo42">42. Filo</a>
+      <a href="#izler">3D Vitrin</a>
+      <a href="#galeri">Geliştirme</a>
+      <a href="#biz">Hakkımızda</a>
+    </nav>
+    <div class="club-footer__social">
+      <a href="#katil" aria-label="Instagram"><SocialIcon name="instagram" /><span class="sr-only">Instagram</span></a>
+      <a href="#katil" aria-label="YouTube"><SocialIcon name="youtube" /><span class="sr-only">YouTube</span></a>
+    </div>
+    <small>© {new Date().getFullYear()} B-TIER Studio</small>
+  </div>
+</footer>

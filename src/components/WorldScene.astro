@@ -1,0 +1,41 @@
+---
+import { sceneAssets, type SceneName } from '../scene/scene-config';
+const { class: className = '', scene = 'hero' } = Astro.props as { class?: string; scene?: SceneName };
+const label = sceneAssets[scene].label;
+---
+<div class:list={['world-scene', className]} data-world-scene data-scene={scene} role="img" aria-label={label + ' — animasyonlu üç boyutlu model'}>
+  <canvas class="world-scene__canvas" aria-hidden="true"></canvas>
+  <span class="scene-status" aria-hidden="true">3D model yükleniyor…</span>
+</div>
+<script>
+  import { sceneAssets, type SceneName } from '../scene/scene-config';
+  document.querySelectorAll<HTMLElement>('[data-world-scene]:not([data-observed])').forEach(host => {
+    const asset = sceneAssets[host.dataset.scene as SceneName];
+    const canvas = host.querySelector<HTMLCanvasElement>('canvas');
+    if (!asset || !canvas) return;
+    host.dataset.observed = 'true';
+    const observer = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting || host.dataset.attempted) return;
+      host.dataset.attempted = 'true';
+      observer.disconnect();
+      try {
+        // Start loading 3D models immediately in parallel with the preloader!
+        const { mountScene } = await import('../scene/immersive-scene');
+        const cleanup = await mountScene(canvas, host, asset);
+        const disposeOnExit = (event: PageTransitionEvent) => {
+          if (event.persisted) return;
+
+          window.removeEventListener('pagehide', disposeOnExit);
+          cleanup();
+        };
+        window.addEventListener('pagehide', disposeOnExit);
+      } catch (error) {
+        host.dataset.failed = 'true';
+        const status = host.querySelector('.scene-status');
+        if (status) status.textContent = '3D model bu tarayıcıda gösterilemiyor.';
+        console.error('3D model yüklenemedi:', error);
+      }
+    }, { rootMargin: '100px' });
+    observer.observe(host);
+  });
+</script>

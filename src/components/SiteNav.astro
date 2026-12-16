@@ -1,0 +1,39 @@
+---
+interface Props {
+  current?: 'home';
+}
+const { current = 'home' } = Astro.props;
+const isHome = current === 'home';
+---
+
+<header class="site-nav">
+  <a class="brand" href={isHome ? '#baslangic' : '/'} aria-label="B-TIER Studio ana sayfa">
+    <img src="/images/kedi-seffaf.svg" alt="" width="40" height="40" decoding="async" />
+    <span>B-TIER</span><b>STUDIO</b>
+  </a>
+  <nav id="primary-navigation" aria-label="Ana gezinme">
+    <a href="#filo42">42. Filo</a>
+    <a href="#izler">3D Vitrin</a>
+    <a href="#galeri">Geliştirme</a>
+    <a href="#biz">Stüdyo</a>
+  </nav>
+  <button class="menu-toggle" type="button" aria-label="Menüyü aç" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-nav');
+  if (header && !header.dataset.sizeBound) {
+    header.dataset.sizeBound = 'true';
+    let lastHeight = 0;
+    const measureHeader = () => {
+      const height = header.offsetHeight;
+      if (height === lastHeight) return;
+      lastHeight = height;
+      document.documentElement.style.setProperty('--site-nav-height', `${height}px`);
+      window.dispatchEvent(new Event('site-nav-resize'));
+    };
+    const headerObserver = new ResizeObserver(measureHeader);
+    headerObserver.observe(header);
+    measureHeader();
+  }
+</script>

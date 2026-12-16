@@ -1,0 +1,158 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteNav from '../components/SiteNav.astro';
+import WorldScene from '../components/WorldScene.astro';
+import { studioSeo, featuredRunways, devlogCards } from '../data/studio-data';
+
+const revolver = featuredRunways.revolver;
+const ekipman = featuredRunways.ekipman;
+---
+<Base title={studioSeo.title} description={studioSeo.description}>
+  <SiteNav current="home" />
+  <main id="baslangic">
+
+    <!-- HERO: 42. Filo Şeffaf Animasyonlu WebP Karakter + Dev Tipografi -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="world-scene hero-model hero-model--webp" data-ready="true">
+        <img class="hero-webp" src="/images/karakter-wave.webp" alt="42. Filo astronot karakteri" width="560" height="560" loading="eager" decoding="async" />
+      </div>
+      <h1 id="hero-title">KURALLARI<br/><span>BOZAN</span><br/>OYUNLAR.</h1>
+      <p class="hero-copy">B-TIER Studio — Fırça darbeli sanat dili, el yapımı 3D dünyalar ve ilk oyunumuz 42. Filo.</p>
+    </section>
+
+    <!-- FEATURED ANNOUNCEMENT: 42. FİLO — OSMANİYE GAME JAM 2.'LİK -->
+    <section class="okego2-inline" id="filo42" aria-labelledby="filo42-title">
+      <header class="okego2-inline-copy">
+        <hgroup class="okego2-heading">
+          <p class="okego2-eyebrow">Osmaniye Game Jam • 2.'lik Ödülü</p>
+          <h2 id="filo42-title">42. <span>FİLO</span></h2>
+        </hgroup>
+        <p>Uzayda tek başına hayatta kalma oyunumuz <strong>42. Filo</strong>, Osmaniye Game Jam'de <strong>2. oldu!</strong> Tüm 3D karakter, silah ve ekipmanlarıyla birlikte itch.io sayfasında yayında.</p>
+      </header>
+      <a class="round-link okego2-action" href="https://itch.io" target="_blank" rel="noreferrer">ITCH.IO'DA OYNA</a>
+    </section>
+
+    <!-- SCROLL-DRIVEN 3D RUNWAYS: REVOLVER & EL FENERİ -->
+    <section class="projects" id="izler" aria-labelledby="projects-heading">
+      <h2 id="projects-heading" class="sr-only">42. Filo 3D Vitrini</h2>
+
+      <div class="project-runway" data-scroll-runway data-story="unides">
+        <article class="project-slide" aria-labelledby="revolver-title">
+          <p class="project-word">{revolver.word}</p>
+          <WorldScene class="project-model" scene="unides" />
+          <figure class="project-news-visual">
+            <img class="project-cover" src={revolver.cover} alt={revolver.photoTitle} loading="lazy" decoding="async" />
+          </figure>
+          <div class="project-description">
+            <div class="project-copy-stage">
+              <div class="copy-stage copy-stage--model">
+                <h3 id="revolver-title">{revolver.title}</h3>
+                <p>{revolver.description}</p>
+              </div>
+              <div class="copy-stage copy-stage--photo" aria-hidden="true">
+                <h3>{revolver.photoTitle}</h3>
+                <p>{revolver.photoDescription}</p>
+              </div>
+            </div>
+            <a class="round-link" href={revolver.href}>{revolver.cta}</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="project-runway" data-scroll-runway data-story="okego">
+        <article class="project-slide" aria-labelledby="ekipman-title">
+          <p class="project-word">{ekipman.word}</p>
+          <WorldScene class="project-model" scene="okego" />
+          <figure class="project-news-visual">
+            <img class="project-cover" src={ekipman.cover} alt={ekipman.photoTitle} loading="lazy" decoding="async" />
+          </figure>
+          <div class="project-description">
+            <div class="project-copy-stage">
+              <div class="copy-stage copy-stage--model">
+                <h3 id="ekipman-title">{ekipman.title}</h3>
+                <p>{ekipman.description}</p>
+              </div>
+              <div class="copy-stage copy-stage--photo" aria-hidden="true">
+                <h3>{ekipman.photoTitle}</h3>
+                <p>{ekipman.photoDescription}</p>
+              </div>
+            </div>
+            <a class="round-link" href={ekipman.href}>{ekipman.cta}</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- HORIZONTAL DEVLOG / GALLERY TRACK -->
+    <section class="gallery" id="galeri" aria-labelledby="gallery-title">
+      <div class="gallery-heading">
+        <h2 id="gallery-title">FIRÇADAN<br/><em>3D SAHNEYE.</em></h2>
+        <p>42. Filo geliştirme sürecinden konsept çizimler, model renderları ve atmosfer denemeleri.</p>
+      </div>
+      <div class="gallery-runway" data-horizontal-gallery>
+        <div class="gallery-sticky">
+          <div class="gallery-track">
+            {devlogCards.map((card) => (
+              <a
+                class={`gallery-card gallery-card--${card.tone}`}
+                href={card.href}
+                target={card.external ? '_blank' : undefined}
+                rel={card.external ? 'noreferrer' : undefined}
+              >
+                <div class="gallery-card__art">
+                  {'scene' in card && card.scene ? (
+                    <WorldScene class="card-3d-scene" scene={card.scene} />
+                  ) : (
+                    <img class="gallery-card__cover" src={card.cover} alt={card.title} loading="lazy" decoding="async" />
+                  )}
+                </div>
+                <div class="gallery-card__copy">
+                  <span class="gallery-card__date">{card.date}</span>
+                  <h3>{card.title}</h3>
+                  <p>{card.description}</p>
+                  <span class="gallery-card__more">{card.cta}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+          <div class="gallery-progress" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / STUDIO MANIFESTO -->
+    <section class="about" id="biz" data-reveal aria-labelledby="about-title">
+      <h2 id="about-title">B-TIER<span class="about-club-name">STUDIO</span></h2>
+      <div class="about-copy">
+        <p>B-TIER Studio, steril ve birbirinin kopyası oyunlar yerine karakteri olan, ham fırça enerjisini ve cesur atmosferi öne çıkaran bağımsız bir oyun stüdyosudur. İlk büyük projemiz <strong>42. Filo</strong> ile uzayda tek başına kalmanın gerilimini özgün 3D sanat diliyle birleştiriyoruz.</p>
+      </div>
+      <div class="about-values">
+        <article aria-labelledby="mission-title">
+          <h3 id="mission-title">Sanat Anlayışımız <span>Fırça &amp; Poligon</span></h3>
+          <p>Dokularımızın temeli her zaman kendi el çizimlerimiz ve ham fırça darbelerimizle atılıyor. Son dokunuşlarda dijital araçlarla netleştirip sahneye uyarlasak da, ilk çizginin enerjisini ve kendi fırça izimizi olabildiğince bozmadan koruyoruz.</p>
+        </article>
+        <article aria-labelledby="vision-title">
+          <h3 id="vision-title">42. Filo Vizyonu <span>Uzayda Tek Başına</span></h3>
+          <p>Godot 4 üzerinde sıfırdan kurgulanan ışık, ses ve düşük poligonlu 3D prop ekosistemiyle unutulmaz bir bağımsız bilimkurgu-gerilim deneyimi inşa etmek.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- COMMUNITY / BRAND SHOWCASE -->
+    <section class="community" id="katil" aria-labelledby="community-title">
+      <figure class="community-visual">
+        <img class="community-photo" src="/images/b-tier-logo-dark.svg" alt="B-TIER Studio logosu" loading="lazy" decoding="async" />
+      </figure>
+      <div class="community-copy">
+        <h2 id="community-title">TAKİPTE<br/>KAL<em>!</em></h2>
+        <p>42. Filo'nun geliştirme günlükleri, yeni 3D modeller ve erken erişim duyuruları için B-TIER Studio'yu takip et.</p>
+      </div>
+      <div class="contact-lines">
+        <p><span>AKTİF PROJE</span><b>42. Filo — Uzayda Tek Başına</b></p>
+        <p><span>STÜDYO</span><b>B-TIER Studio</b></p>
+      </div>
+    </section>
+
+  </main>
+  <script>import "../scripts/home-motion";</script>
+</Base>

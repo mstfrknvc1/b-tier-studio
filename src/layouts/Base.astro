@@ -1,0 +1,47 @@
+---
+import SiteLoader from '../components/SiteLoader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import siteChromeCss from '../styles/site-chrome.css?inline';
+import tokensCss from '../styles/tokens.css?inline';
+import fontsCss from '../styles/fonts.css?inline';
+import experienceCss from '../styles/experience.css?inline';
+import repairsCss from '../styles/repairs.css?inline';
+import btierThemeCss from '../styles/btier-theme.css?inline';
+import { studioSeo } from '../data/studio-data';
+
+const localTokensCss = tokensCss.replace(/@import\s*(?:url\([^)]*\)|"[^"]*"|'[^']*')\s*;/g, '');
+const { title = studioSeo.title, description = studioSeo.description } = Astro.props;
+---
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"/>
+  <script is:inline>
+    document.documentElement.dataset.siteLoading = String(performance.now());
+    window.setTimeout(() => {
+      document.documentElement.removeAttribute('data-site-loading');
+      document.querySelectorAll('[data-loader-inert]').forEach(element => {
+        element.inert = false;
+        element.removeAttribute('data-loader-inert');
+      });
+      document.querySelector('[data-site-loader]')?.remove();
+    }, 6500);
+  </script>
+  <style is:inline set:html={fontsCss + localTokensCss + "\n" + experienceCss + "\n" + repairsCss + "\n" + siteChromeCss + "\n" + btierThemeCss}></style>
+  <link rel="preload" as="image" href="/images/brush-bg.svg" type="image/svg+xml"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="description" content={description}/>
+  <link rel="icon" type="image/png" href="/images/b-tier-instagram-cerceveli.png"/>
+  <meta name="theme-color" content="#0b090e"/>
+  <link rel="preload" as="font" href="/fonts/Barrio-Regular.ttf" type="font/ttf" crossorigin/>
+  <link rel="preload" as="font" href="/fonts/inter-latin-ext-400.woff2" type="font/woff2" crossorigin/>
+  <link rel="preload" as="font" href="/fonts/sora-latin-ext-400.woff2" type="font/woff2" crossorigin/>
+  <title>{title}</title>
+</head>
+<body>
+  <SiteLoader />
+  <slot />
+  <SiteFooter />
+  <script>import "../scripts/media";</script>
+</body>
+</html>

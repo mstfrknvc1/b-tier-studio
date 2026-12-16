@@ -1,0 +1,48 @@
+---
+import animLogoRaw from '../../public/images/b-tier-logo-dark-animated.svg?raw';
+const animLogo = animLogoRaw
+  .replace(/<\?xml[^>]*\?>\s*/i, '')
+  .replace(/\s*onclick="[^"]*"/, '')
+  .replace(/\s*style="cursor:pointer"/, '');
+---
+<div class="site-loader" data-site-loader>
+  <span class="site-loader__brand" aria-hidden="true">B-TIER <b>STUDIO</b></span>
+  <div class="site-loader__center">
+    <div class="site-loader__logo" aria-hidden="true" set:html={animLogo} />
+    <p class="site-loader__status" role="status">Yükleniyor…</p>
+  </div>
+</div>
+<script>
+  import '../scripts/site-loader';
+</script>
+<style is:inline>
+  html[data-site-loading] { overflow: hidden; }
+  .site-loader { display: none; }
+  html[data-site-loading] .site-loader {
+    position: fixed; inset: 0; z-index: 10000; display: grid !important;
+    grid-template-rows: auto 1fr; justify-items: center;
+    padding: clamp(24px, 5svh, 48px) 24px;
+    background: #0b090e url('/images/brush-bg.svg') center / cover no-repeat;
+    color: #F5EBD0; opacity: 1; transition: opacity .45s ease, visibility .45s;
+  }
+  html[data-site-loading] .site-loader[data-leaving] { opacity: 0; visibility: hidden; pointer-events: none; }
+  .site-loader__brand {
+    justify-self: start; margin-left: clamp(0px, 2vw, 32px);
+    font: 400 24px 'Barrio', var(--display); letter-spacing: .04em;
+  }
+  .site-loader__brand b { color: #EDB640; font-weight: 400; }
+  .site-loader__center { align-self: center; display: grid; justify-items: center; gap: 18px; }
+  .site-loader__logo {
+    width: clamp(260px, 38vw, 380px);
+    aspect-ratio: 1;
+  }
+  .site-loader__logo svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .site-loader__status { margin: 0; color: #d6c9ae; font: 400 13px/1.5 var(--mono); letter-spacing: .06em; }
+  @media (prefers-reduced-motion: reduce) {
+    .site-loader *, .site-loader { animation: none !important; transition: none !important; }
+  }
+</style>
