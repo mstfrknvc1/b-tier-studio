@@ -83,11 +83,11 @@ const ekipman = featuredRunways.ekipman;
       </div>
     </section>
 
-    <!-- HORIZONTAL DEVLOG / GALLERY TRACK -->
+    <!-- HORIZONTAL NEWS TRACK -->
     <section class="gallery" id="galeri" aria-labelledby="gallery-title">
       <div class="gallery-heading">
-        <h2 id="gallery-title">FIRÇADAN<br/><em>3D SAHNEYE.</em></h2>
-        <p>42. Filo geliştirme sürecinden konsept çizimler, model renderları ve atmosfer denemeleri.</p>
+        <h2 id="gallery-title">STÜDYODAN<br/><em>HABERLER.</em></h2>
+        <p>2026 Osmaniye Game Jam duyuruları, 42. Filo geliştirme günlükleri ve B-TIER Studio'dan son haberler.</p>
       </div>
       <div class="gallery-runway" data-horizontal-gallery>
         <div class="gallery-sticky">
@@ -154,5 +154,90 @@ const ekipman = featuredRunways.ekipman;
     </section>
 
   </main>
+  <script>
+    const safeLink = (v: string) => /^(https?:\/\/|#|\/)/.test(v) ? v : '#';
+    fetch('/api/cms', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        const c = res?.content;
+        if (!c) return;
+        const heroTitle = document.querySelector<HTMLElement>('#hero-title');
+        if (heroTitle && c.heroTitle) {
+          const lines = c.heroTitle.split('\n');
+          heroTitle.replaceChildren();
+          lines.forEach((line: string, i: number) => {
+            if (i) heroTitle.append(document.createElement('br'));
+            if (i === 1) {
+              const sp = document.createElement('span');
+              sp.textContent = line;
+              heroTitle.append(sp);
+            } else heroTitle.append(document.createTextNode(line));
+          });
+        }
+        const setTxt = (sel: string, val?: string, idx = 0) => {
+          const el = document.querySelectorAll<HTMLElement>(sel)[idx];
+          if (el && val) el.textContent = val;
+        };
+        setTxt('.hero-copy', c.heroCopy);
+        const galTitle = document.querySelector<HTMLElement>('#gallery-title');
+        if (galTitle && c.newsTitle) {
+          const lines = c.newsTitle.split('\n');
+          galTitle.replaceChildren(document.createTextNode(lines[0] ?? ''));
+          if (lines[1]) {
+            galTitle.append(document.createElement('br'));
+            const em = document.createElement('em');
+            em.textContent = lines.slice(1).join(' ');
+            galTitle.append(em);
+          }
+        }
+        setTxt('.gallery-heading > p', c.newsIntro);
+        setTxt('.about-copy p', c.aboutText);
+        setTxt('.about-values article p', c.artText, 0);
+        setTxt('.about-values article p', c.teamText, 1);
+        setTxt('.community-copy p', c.communityCopy);
+        if (c.itchioUrl) {
+          const cta = document.querySelector<HTMLAnchorElement>('.okego2-action');
+          if (cta) cta.href = safeLink(c.itchioUrl);
+        }
+        if (Array.isArray(c.news) && c.news.length) {
+          const track = document.querySelector<HTMLElement>('.gallery-track');
+          if (track) {
+            track.replaceChildren(
+              ...c.news.map((card: any) => {
+                const a = document.createElement('a');
+                a.className = `gallery-card gallery-card--${card.tone === 'cool' ? 'cool' : 'warm'}`;
+                a.href = safeLink(card.href || '#izler');
+                if (card.external || /^https?:\/\//.test(a.href)) { a.target = '_blank'; a.rel = 'noreferrer'; }
+                const art = document.createElement('div');
+                art.className = 'gallery-card__art';
+                const img = document.createElement('img');
+                img.className = 'gallery-card__cover';
+                img.src = card.cover || '/images/models/Cizim42.png';
+                img.alt = card.title || '';
+                img.loading = 'lazy';
+                art.append(img);
+                const copy = document.createElement('div');
+                copy.className = 'gallery-card__copy';
+                const dt = document.createElement('span');
+                dt.className = 'gallery-card__date';
+                dt.textContent = card.date || '';
+                const h3 = document.createElement('h3');
+                h3.textContent = card.title || '';
+                const p = document.createElement('p');
+                p.textContent = card.description || '';
+                const more = document.createElement('span');
+                more.className = 'gallery-card__more';
+                more.textContent = card.cta || 'İNCELE';
+                copy.append(dt, h3, p, more);
+                a.append(art, copy);
+                return a;
+              })
+            );
+            requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+          }
+        }
+      })
+      .catch(() => {});
+  </script>
   <script>import "../scripts/home-motion";</script>
 </Base>
