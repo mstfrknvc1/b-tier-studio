@@ -37,10 +37,10 @@ export const featuredRunways = {
 
 export const devlogCards = [
   {
-    date: 'HABER • OSMANİYE GAME JAM',
-    title: "42. Filo, Osmaniye Game Jam'de 2. oldu!",
+    date: 'HABER • OSMANİYE GAME JAM 2026',
+    title: "42. Filo, 2026 Osmaniye Game Jam'de 2. oldu!",
     description:
-      "B-TIER Studio'nun ilk oyunu 42. Filo, Osmaniye'de düzenlenen game jam'de 2.'lik elde etti. Oyun itch.io üzerinden oynanabilir.",
+      "B-TIER Studio'nun ilk oyunu 42. Filo, 2026'da Osmaniye'de düzenlenen game jam'de 2.'lik elde etti. Oyun itch.io üzerinden oynanabilir.",
     cover: '/images/models/Cizim42.png',
     cta: "ITCH.IO'DA GÖR",
     href: 'https://itch.io',
