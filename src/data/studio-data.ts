@@ -41,7 +41,7 @@ export const devlogCards = [
     title: "42. Filo, Osmaniye Game Jam 2026 2.'si oldu!",
     description:
       "B-TIER Studio'nun ilk oyunu 42. Filo, 2026'da Osmaniye'de düzenlenen game jam'de 2. oldu. Oyun itch.io üzerinden oynanabilir.",
-    cover: '/images/models/Cizim42.png',
+    cover: '/images/models/KarakterOnizleme.png',
     cta: "ITCH.IO'DA GÖR",
     href: 'https://itch.io',
     external: true,
