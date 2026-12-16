@@ -25,7 +25,7 @@ export const featuredRunways = {
     word: 'KARANLIKTA\nTEK BAŞINA',
     title: 'Taktik El Feneri',
     description:
-      'Farklı bir galaksiden ithal edilen bu el fenerini çözmeye tersine mühendislik tekniklerimiz hâlâ yetersiz kalıyor. Uç kısmına elektriği nasıl ilettiği uzun süre bir soru işaretiydi; son olarak elektromanyetik indüksiyonla çalıştığı fenerbilimciler tarafından kanıtlandı.',
+      'Farklı bir galaksiden ithal edilen bu el fenerini çözmeye tersine mühendislik tekniklerimiz hâlâ yetersiz kalıyor. Uç kısmına elektriği nasıl ilettiği hâlen bir soru işareti; elektromanyetik indüksiyonla çalışmadığı ise fenerbilimciler tarafından kanıtlandı.',
     photoTitle: 'İstasyon Kabin Yatağı',
     photoDescription:
       '42. Filo mürettebatının yatakları, uzay ortamında rahat uyunması için astronotların köydeki neneleri tarafından özenle hazırlandı.',
