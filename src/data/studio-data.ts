@@ -12,7 +12,7 @@ export const featuredRunways = {
     word: 'ÇİZİMDEN\nSİLAHA',
     title: 'Revolver',
     description:
-      'Uzay istasyonunun karanlık koridorları için sıfırdan modellenen ağır gövdeli retro-bilimkurgu revolver. Düşük poligon disiplini ve el çizimi doku diliyle üretildi.',
+      '42. Filo için özel olarak Mars’ın yoğun suyla oksitlenmiş demirlerinden deoksidasyon işleminden geçirilerek yapıldığı rivayet edilir. Kimileri ise Mars’ta su olmadığını söylerler... pehhh.',
     photoTitle: 'Dragon Mermileri',
     photoDescription:
       'Ejderha amblemli 6’lık özel mühimmat kutusu. Elle çizilmiş dokusu ve düşük poligonlu yapısıyla istasyonun karanlık koridorlarındaki kritik cephane kaynağı.',
