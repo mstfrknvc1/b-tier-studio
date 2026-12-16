@@ -25,7 +25,7 @@ export const featuredRunways = {
     word: 'KARANLIKTA\nTEK BAŞINA',
     title: 'Taktik El Feneri',
     description:
-      'Güç kesildiğinde tek rehberin olan yüksek kontrastlı el feneri. Godot 4 sahnesinde gerçek zamanlı gölge ve ışıkla test edildi.',
+      'Farklı bir galaksiden ithal edilen bu el fenerini çözmeye tersine mühendislik tekniklerimiz hâlâ yetersiz kalıyor. Uç kısmına elektriği nasıl ilettiği uzun süre bir soru işaretiydi; son olarak elektromanyetik indüksiyonla çalıştığı fenerbilimciler tarafından kanıtlandı.',
     photoTitle: 'İstasyon Kabin Yatağı',
     photoDescription:
       '42. Filo mürettebatının yatakları, uzay ortamında rahat uyunması için astronotların köydeki neneleri tarafından özenle hazırlandı.',
