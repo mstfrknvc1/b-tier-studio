@@ -12,7 +12,7 @@ export const featuredRunways = {
     word: 'ÇİZİMDEN\nSİLAHA',
     title: 'Revolver',
     description:
-      '42. Filo için özel olarak Mars’ın yoğun suyla oksitlenmiş demirlerinden deoksidasyon işleminden geçirilerek yapıldığı rivayet edilir. Kimileri ise Mars’ta su olmadığını söylerler... pehhh.',
+      '42. Filo için özel olarak Mars’ın yoğun suyla oksitlenmiş metallerinden deoksidasyon işleminden geçirilerek yapıldığı rivayet edilir. Kimileri ise Mars’ta su olmadığını söylerler... pehhh.',
     photoTitle: 'Dragon Mermileri',
     photoDescription:
       'Ejderha amblemli 6’lık özel mühimmat kutusu. Elle çizilmiş dokusu ve düşük poligonlu yapısıyla istasyonun karanlık koridorlarındaki kritik cephane kaynağı.',
