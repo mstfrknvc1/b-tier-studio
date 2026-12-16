@@ -2,11 +2,6 @@ name = "b-tier-studio"
 pages_build_output_dir = "./dist"
 compatibility_date = "2026-10-04"
 
-# Cloudflare Pages > Settings > Functions > D1 database bindings:
-# Binding name: CONTENT_DB
-# Also set ADMIN_PASSWORD in Pages > Settings > Environment variables (Secret)
-[[d1_databases]]
-binding = "CONTENT_DB"
-database_name = "btier-studio-content"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
-migrations_dir = "./migrations"
+# Cloudflare Pages > Settings > Functions > D1 database bindings
+# üzerinden `CONTENT_DB` binding'ini eklediğinde CMS otomatik aktif olur.
+# (Ayrıca Settings > Environment variables kısmına ADMIN_PASSWORD ekleyebilirsin.)
