@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteNav from '../components/SiteNav.astro';
+---
+<Base
+  title="404 — Yörüngeden Çıktın | B-TIER Studio"
+  description="Aradığın sayfa 42. Filo'nun uzay boşluğunda kayboldu."
+>
+  <SiteNav current="home" />
+  <main class="not-found">
+    <div class="not-found__card">
+      <p class="not-found__eyebrow">HATA • 404 • SİNYAL KAYBI</p>
+      <h1 class="not-found__code">4<span>0</span>4</h1>
+      <h2>Yörüngeden çıktın.</h2>
+      <p class="not-found__copy">
+        Aradığın sayfa ya hiç var olmadı ya da 42. Filo'nun fizik kurallarını reddeden el feneriyle başka bir boyuta ışınlandı.
+      </p>
+      <div class="not-found__actions">
+        <a class="round-link" href="/">ANA SAYFAYA DÖN →</a>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .not-found {
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 110px 22px 64px;
+    text-align: center;
+  }
+
+  .not-found__card {
+    max-width: 620px;
+    padding: clamp(28px, 5vw, 52px);
+    border-radius: 14px;
+    background: rgba(24, 18, 31, 0.84);
+    border: 1px solid #f5ebd028;
+    box-shadow: 7px 8px 0 rgba(214, 59, 126, 0.45);
+  }
+
+  .not-found__eyebrow {
+    margin: 0 0 12px;
+    font: 500 12px/1.4 var(--mono);
+    letter-spacing: 0.14em;
+    color: var(--bt-pink-bright);
+  }
+
+  .not-found__code {
+    margin: 0;
+    font: 400 clamp(84px, 16vw, 152px)/0.92 var(--brand-font);
+    color: var(--bt-cream);
+    text-shadow: 4px 5px 0 #0b090e, 7px 8px 0 rgba(214, 59, 126, 0.4);
+  }
+
+  .not-found__code span {
+    color: var(--bt-yellow);
+  }
+
+  .not-found__card h2 {
+    margin: 18px 0 12px;
+    font: 600 clamp(24px, 3.6vw, 34px)/1.15 var(--display);
+    color: var(--bt-cream);
+  }
+
+  .not-found__copy {
+    margin: 0 auto 28px;
+    max-width: 46ch;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #d8ceb8;
+  }
+
+  .not-found__actions {
+    display: flex;
+    justify-content: center;
+  }
+</style>

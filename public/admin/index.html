@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>B-TIER Studio — CMS Yönetim Paneli</title>
+  <link rel="icon" type="image/png" href="/images/b-tier-instagram-cerceveli.png" />
+  <style>
+    @font-face { font-family: 'Barrio'; src: url('/fonts/Barrio-Regular.ttf') format('truetype'); }
+    :root { --bg: #0b090e; --surface: #17121f; --cream: #F5EBD0; --pink: #D63B7E; --yellow: #EDB640; --muted: #b8ad96; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--bg) url('/images/brush-bg.svg') center/cover fixed; color: var(--cream); font-family: system-ui, -apple-system, sans-serif; line-height: 1.5; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 80px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid #f5ebd022; margin-bottom: 28px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: 'Barrio', sans-serif; font-size: 26px; text-decoration: none; color: var(--cream); }
+    .brand b { color: var(--yellow); font-weight: 400; }
+    .brand img { width: 42px; height: 42px; object-fit: contain; }
+    .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn { padding: 10px 18px; border: 0; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+    .btn--primary { background: var(--yellow); color: #120d16; box-shadow: 3px 3px 0 var(--pink); }
+    .btn--pink { background: var(--pink); color: var(--cream); }
+    .btn--ghost { background: #ffffff12; color: var(--cream); border: 1px solid #f5ebd030; }
+    .card { background: rgba(23, 18, 31, 0.92); border: 1px solid #f5ebd024; border-radius: 12px; padding: 22px; margin-bottom: 20px; }
+    h2 { margin: 0 0 16px; font-size: 20px; color: var(--yellow); }
+    .grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .full { grid-column: 1 / -1; }
+    label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+    input, textarea, select { width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid #f5ebd02e; background: #0e0a14; color: var(--cream); font: inherit; font-size: 14px; }
+    textarea { min-height: 82px; resize: vertical; }
+    .news-item { border: 1px solid #f5ebd026; border-radius: 10px; padding: 16px; margin-bottom: 14px; background: #120d1a; }
+    .news-item__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .news-item__head strong { color: var(--pink); font-size: 14px; }
+    .status { padding: 10px 14px; border-radius: 8px; font-size: 14px; margin-bottom: 18px; display: none; }
+    .status.is-show { display: block; }
+    .status--ok { background: #193826; border: 1px solid #4ade80; color: #dcfce7; }
+    .status--err { background: #3b1422; border: 1px solid var(--pink); color: #ffe4ee; }
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="https://b-tier.com.tr/">
+        <img src="/images/kedi-seffaf.svg" alt="" />
+        <span>B-TIER <b>CMS</b></span>
+      </a>
+      <div class="actions">
+        <a class="btn btn--ghost" href="https://b-tier.com.tr/">← Siteye Dön</a>
+        <a class="btn btn--ghost" href="/cdn-cgi/access/logout">Çıkış Yap</a>
+        <button class="btn btn--primary" id="saveBtn" type="button">Değişiklikleri Kaydet</button>
+      </div>
+    </header>
+
+    <div id="status" class="status" role="status"></div>
+
+    <section class="card">
+      <h2>Ana Sayfa &amp; Stüdyo Metinleri</h2>
+      <div class="grid">
+        <label>Hero Başlığı (3 satır)<textarea id="heroTitle"></textarea></label>
+        <label>Hero Alt Metni<textarea id="heroCopy"></textarea></label>
+        <label>Haberler Başlığı (2 satır)<textarea id="newsTitle"></textarea></label>
+        <label>Haberler Açıklaması<textarea id="newsIntro"></textarea></label>
+        <label class="full">B-TIER Studio Hakkımızda Giriş<textarea id="aboutText"></textarea></label>
+        <label>Sanat Anlayışımız<textarea id="artText"></textarea></label>
+        <label>Oyuncu Kökenli Ekip<textarea id="teamText"></textarea></label>
+        <label class="full">Takipte Kal Açıklaması<textarea id="communityCopy"></textarea></label>
+        <label>Instagram URL<input id="instagramUrl" type="url" /></label>
+        <label>itch.io URL<input id="itchioUrl" type="url" /></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <h2 style="margin:0">Haberler</h2>
+        <button class="btn btn--pink" id="addNewsBtn" type="button">+ Yeni Haber Ekle</button>
+      </div>
+      <div id="newsList"></div>
+    </section>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let state = { news: [] };
+
+    const showStatus = (msg, ok = true) => {
+      const el = $('status');
+      el.textContent = msg;
+      el.className = 'status is-show ' + (ok ? 'status--ok' : 'status--err');
+    };
+
+    const renderNews = () => {
+      const list = $('newsList');
+      list.innerHTML = '';
+      (state.news || []).forEach((item, i) => {
+        const box = document.createElement('div');
+        box.className = 'news-item';
+        box.innerHTML = `
+          <div class="news-item__head">
+            <strong>Haber #${i + 1}</strong>
+            <button type="button" class="btn btn--ghost" data-del="${i}">Sil</button>
+          </div>
+          <div class="grid">
+            <label>Etiket / Tarih<input data-f="date" data-i="${i}" value="${(item.date || '').replace(/"/g, '&quot;')}" /></label>
+            <label>Başlık<input data-f="title" data-i="${i}" value="${(item.title || '').replace(/"/g, '&quot;')}" /></label>
+            <label class="full">Açıklama<textarea data-f="description" data-i="${i}">${item.description || ''}</textarea></label>
+            <label>Kapak Görseli URL<input data-f="cover" data-i="${i}" value="${(item.cover || '').replace(/"/g, '&quot;')}" /></label>
+            <label>Buton Metni<input data-f="cta" data-i="${i}" value="${(item.cta || '').replace(/"/g, '&quot;')}" /></label>
+            <label>Bağlantı (URL veya #izler)<input data-f="href" data-i="${i}" value="${(item.href || '').replace(/"/g, '&quot;')}" /></label>
+            <label>Kart Tonu<select data-f="tone" data-i="${i}"><option value="warm" ${item.tone !== 'cool' ? 'selected' : ''}>Pembe/Sıcak</option><option value="cool" ${item.tone === 'cool' ? 'selected' : ''}>Sarı/Koyu</option></select></label>
+          </div>`;
+        list.appendChild(box);
+      });
+      list.querySelectorAll('[data-f]').forEach((input) => {
+        input.addEventListener('input', (e) => {
+          const t = e.target;
+          state.news[Number(t.dataset.i)][t.dataset.f] = t.value;
+        });
+      });
+      list.querySelectorAll('[data-del]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          state.news.splice(Number(e.target.dataset.del), 1);
+          renderNews();
+        });
+      });
+    };
+
+    const fields = ['heroTitle', 'heroCopy', 'newsTitle', 'newsIntro', 'aboutText', 'artText', 'teamText', 'communityCopy', 'instagramUrl', 'itchioUrl'];
+
+    const load = async () => {
+      try {
+        const res = await fetch('/api/admin/content');
+        if (!res.ok) throw new Error('Yetkisiz erişim (' + res.status + ')');
+        const data = await res.json();
+        state = data.content || {};
+        fields.forEach((f) => { if ($(f)) $(f).value = state[f] || ''; });
+        renderNews();
+      } catch (err) {
+        showStatus('İçerik yüklenemedi: ' + err.message, false);
+      }
+    };
+
+    $('addNewsBtn').addEventListener('click', () => {
+      state.news = state.news || [];
+      state.news.unshift({
+        date: 'HABER • 2026',
+        title: 'Yeni B-TIER Studio Haberi',
+        description: 'Haber özetini buraya yazın.',
+        cover: '/images/models/KarakterOnizleme.png',
+        cta: 'İNCELE',
+        href: 'https://itch.io',
+        external: true,
+        tone: 'warm',
+      });
+      renderNews();
+    });
+
+    $('saveBtn').addEventListener('click', async () => {
+      fields.forEach((f) => { state[f] = $(f).value; });
+      try {
+        const res = await fetch('/api/admin/content', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'HTTP ' + res.status);
+        showStatus('Değişiklikler D1 veritabanına kaydedildi! Ana sayfayı yenileyince hemen yansır.', true);
+      } catch (err) {
+        showStatus('Kayıt başarısız: ' + err.message, false);
+      }
+    });
+
+    load();
+  </script>
+</body>
+</html>
