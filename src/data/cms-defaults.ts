@@ -26,7 +26,7 @@ export interface CmsContent {
 export const defaultCmsContent: CmsContent = {
   heroTitle: 'FİZİĞE\nRAĞMEN\nÇALIŞIYOR.',
   heroCopy:
-    'AAA bütçemiz yok; nenelerin diktiği uzay yataklarımız ve fiziği reddeden el fenerlerimiz var.',
+    'AAA bütçemiz yok ama köydeki nenelerin diktiği uzay yataklarımız ve fizik kurallarını reddeden el fenerlerimiz var.',
   newsTitle: 'STÜDYODAN\nHABERLER.',
   newsIntro:
     "2026 Osmaniye Game Jam duyuruları, 42. Filo geliştirme günlükleri ve B-TIER Studio'dan son haberler.",

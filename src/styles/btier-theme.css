@@ -85,14 +85,16 @@ body {
 }
 
 .hero-copy {
-  left: clamp(24px, 5.2vw, 80px) !important;
-  right: auto !important;
-  bottom: 11% !important;
+  left: auto !important;
+  right: 3% !important;
+  bottom: 5.5% !important;
+  width: 52% !important;
+  max-width: 52% !important;
+  padding: 0 clamp(12px, 3vw, 48px) !important;
   margin: 0 !important;
-  text-align: left !important;
+  text-align: center !important;
+  text-wrap: balance;
   color: #F5EBD0 !important;
-  max-width: 470px !important;
-  padding: 0 !important;
   background: transparent !important;
   backdrop-filter: none !important;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
@@ -107,6 +109,31 @@ body {
   display: grid;
   place-items: center;
   pointer-events: none;
+  top: 8% !important;
+  right: 3% !important;
+  width: 52% !important;
+  height: 67% !important;
+}
+
+@media (max-width: 700px) {
+  .hero-model--webp {
+    top: 40% !important;
+    left: 6% !important;
+    right: 6% !important;
+    width: 88% !important;
+    height: 39% !important;
+  }
+
+  .hero-copy {
+    left: 20px !important;
+    right: 20px !important;
+    bottom: 4% !important;
+    width: auto !important;
+    max-width: 380px !important;
+    margin-inline: auto !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
 }
 
 .hero-webp {
