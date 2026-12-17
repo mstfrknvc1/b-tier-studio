@@ -39,7 +39,7 @@ export const defaultCmsContent: CmsContent = {
   communityCopy:
     "42. Filo'nun geliştirme günlükleri, yeni 3D modeller ve erken erişim duyuruları için B-TIER Studio'yu takip et.",
   instagramUrl: 'https://www.instagram.com/btier.studio/',
-  itchioUrl: 'https://itch.io',
+  itchioUrl: 'https://spagettikod.itch.io/42-filo',
   news: [
     {
       date: 'HABER • OSMANİYE GAME JAM 2026',
@@ -48,7 +48,7 @@ export const defaultCmsContent: CmsContent = {
         "B-TIER Studio'nun ilk oyunu 42. Filo, 2026'da Osmaniye'de düzenlenen game jam'de 2. oldu. Oyun itch.io üzerinden oynanabilir.",
       cover: '/images/models/KarakterOnizleme.png',
       cta: "ITCH.IO'DA GÖR",
-      href: 'https://itch.io',
+      href: 'https://spagettikod.itch.io/42-filo',
       external: true,
       tone: 'warm',
     },

@@ -43,7 +43,7 @@ export const devlogCards = [
       "B-TIER Studio'nun ilk oyunu 42. Filo, 2026'da Osmaniye'de düzenlenen game jam'de 2. oldu. Oyun itch.io üzerinden oynanabilir.",
     cover: '/images/models/KarakterOnizleme.png',
     cta: "ITCH.IO'DA GÖR",
-    href: 'https://itch.io',
+    href: 'https://spagettikod.itch.io/42-filo',
     external: true,
     tone: 'warm',
   },
